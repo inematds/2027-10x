@@ -1,0 +1,3 @@
+# Configuração só deste projeto. O Codex lê quando a pasta é marcada como confiável.
+# Exemplo (tire o "#" para usar):
+# approval_policy = "on-request"

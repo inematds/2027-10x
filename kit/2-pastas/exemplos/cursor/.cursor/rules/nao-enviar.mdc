@@ -1,0 +1,5 @@
+---
+description: Proteção de envio
+alwaysApply: true
+---
+Nada é enviado ao cliente sem a aprovação do dono.

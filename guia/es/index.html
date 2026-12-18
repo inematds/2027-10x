@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrucción, carpeta, terminal — crea tus propias soluciones con IA</title>
+<meta name="description" content="¿Usas el chat y empiezas de cero cada semana? Aprende a dar instrucciones claras, organizar tu trabajo en carpetas y usar la terminal con modelos de Google, Anthropic y OpenAI.">
+<meta property="og:title" content="Da instrucciones claras en el chat. Organiza tu trabajo en carpetas. Domina la terminal.">
+<meta property="og:description" content="Tres habilidades que te sirven aunque cambie la herramienta. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/2027-10x/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/2027-10x/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/2027-10x/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/2027-10x/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+.ficha,.arvore,.term{font-size:.92rem;text-align:left}
+.ficha p{margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.ficha b{color:var(--amb);display:block;font-size:.78rem;text-transform:uppercase}
+.arvore p{margin:6px 0;font-family:'JetBrains Mono',monospace}.arvore .f1n{padding-left:22px}.arvore i{opacity:.7;font-size:.8rem}
+.term{background:#0c0c10;color:#e7e7ea;border-radius:10px;padding:12px}.term p{margin:8px 0}.term code{color:#FACC15;display:block}
+.arv{white-space:pre-wrap;font-size:.84rem;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">📂 Instrucción, carpeta, terminal</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">3 habilidades</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Instrucción, Carpeta, Terminal</span> <span class="esp">Prepárate para 2027</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Pide con claridad.</span> <span class="l">Organiza en carpetas.</span> <span class="l">Domina la terminal.</span></span>
+</h1>
+<p class="lead">Preguntas, copias la respuesta y a la semana siguiente vuelves a explicar todo. Si guardas tu trabajo en carpetas y aprendes a usar la terminal, puedes crear tus propias soluciones sin esperar a que alguien más lo haga.</p>
+</div>
+<figure class="f2"><img alt="Instrucción, Carpeta, Terminal: crea lo que imaginas" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#importantes">Ver los modelos de carpetas</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Es gratis y puedes empezar sin saber programar.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El mismo ejemplo organizado con 9 modelos de carpetas: Google, Anthropic, OpenAI y otros.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Practica con la terminal en 8 misiones dentro de una carpeta de prueba.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Una carpeta con hojas y una burbuja de chat que salen del centro de un teclado" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres construir lo que imaginas sin depender de nadie para cada paso.</strong> Con este kit gratuito practicas tres habilidades:</p>
+<ul class="tres-j">
+<li>dar instrucciones claras en el chat con una ficha de cinco líneas;</li>
+<li>guardar lo que usas una y otra vez en carpetas y archivos, donde trabajan los agentes;</li>
+<li>usar la terminal, la ventana donde le das órdenes por escrito a la computadora.</li>
+</ul>
+<p class="mut">Para la primera habilidad basta con un chat. Sirve hasta el que ya usas en el celular. Para las otras dos necesitas una computadora. Aquí, un agente es una IA que abre tus archivos y hace el trabajo, además de responderte.</p>
+<h2 style="margin-top:44px">Por qué ahora</h2>
+<p class="sub">Jack Clark, cofundador de Anthropic (la empresa de Claude), dijo a Sky News en diciembre de 2026 que 2027 se sentirá diez veces más intenso que este año. Esa es su predicción. No se basa en una medición. Creemos que a quien solo conversa con el chat se le hará pesado el año. Quien tiene su trabajo organizado puede aprovechar cada novedad porque ya tiene lo suyo en archivos.</p>
+<p class="analogia"><b>Como en el día a día:</b> en una cocina, pedir un plato es como usar el chat. Tener la despensa ordenada y la receta escrita es como tener una carpeta. Saber usar la estufa es como manejar la terminal. Con las tres cosas puedes cocinar lo que quieras.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Profesional independiente con una laptop en su taller" class="quem-img" height="507" loading="lazy" src="../assets/quem-autonomo.jpg" width="760"/>
+<h3>Trabajas por tu cuenta</h3>
+<p>Un presupuesto, un mensaje para un cliente, una lista de materiales. Quieres que la IA ya conozca tus precios y tus reglas, sin tener que repetir todo en cada instrucción.</p>
+<p class="usa">Usa la ficha de instrucciones y una carpeta de tu negocio</p></article>
+<article class="pub"><img alt="Profesional de oficina con carpetas y una laptop" class="quem-img" height="507" loading="lazy" src="../assets/quem-escritorio.jpg" width="760"/>
+<h3>Trabajas con informes y hojas de cálculo</h3>
+<p>Cada mes haces el mismo trabajo. Quieres dejar los pasos en un archivo para que un agente los siga y puedas revisar el resultado.</p>
+<p class="usa">Usa las plantillas de carpetas y las skills (recetas escritas para la IA)</p></article>
+<article class="pub"><img alt="Estudiante en casa con una laptop y un cuaderno" class="quem-img" height="507" loading="lazy" src="../assets/quem-curioso.jpg" width="760"/>
+<h3>Quieres aprender a crear agentes</h3>
+<p>Has visto a otras personas crear agentes y no sabes por dónde empezar. Quieres saber qué aprender primero, qué sigue y qué dejar para el final.</p>
+<p class="usa">Usa las tres habilidades, en orden</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Instrucciones claras, carpetas, archivos, agentes, terminal y kit gratis" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Del chat al agente en 4 pasos</h2>
+<p class="sub">Un paso a la vez. Cada paso resuelve algo por sí solo.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Escribe la instrucción en cinco líneas</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Escribe qué resultado quieres, cuál es el contexto, qué material usar, en qué formato y cómo vas a revisar el resultado.</p></div>
+<p class="porque"><span>Por qué</span> Una instrucción clara deja menos cosas por adivinar.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Guarda en un archivo lo que se repite</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Crea una carpeta para el tema. Pon ahí un archivo con las reglas y tus datos. Deja un espacio para el material de entrada y otro para los resultados.</p></div>
+<p class="porque"><span>Por qué</span> La conversación termina y el archivo queda. Puedes usarlo con cualquier herramienta que lea carpetas.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Un agente trabaja en la carpeta</h3></header>
+<div class="quem"><span class="tag prog">La IA</span><p>Un agente es una IA que lee los archivos y hace el trabajo. Sigue las reglas y te pide aprobación.</p></div>
+<p class="porque"><span>Por qué</span> Aquí dejas de copiar y pegar.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Toma el control desde la terminal</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Aprende a entrar en carpetas, crear y copiar archivos, hacer búsquedas y guardar versiones. Basta con unos pocos comandos.</p></div>
+<p class="porque"><span>Por qué</span> Muchas herramientas de agentes funcionan en la terminal. Ahí puedes ver qué se hizo.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las 3 habilidades</p>
+<h2>Prompt, carpeta y terminal: qué te aporta cada habilidad</h2>
+<p class="sub">Las animaciones muestran un ejemplo ficticio: un pintor que prepara presupuestos.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>La instrucción del pintor</span><button data-btn="" type="button">Pausar</button></div>
+<div class="ficha"><p data-at="1"><b>Resultado</b> presupuesto de una página</p><p data-at="2"><b>Contexto</b> pintor independiente, departamento de 60 m²</p><p data-at="3"><b>Datos</b> dos manos de pintura, 4 días, R$ 2.800</p><p data-at="4"><b>Formato</b> plazo, precio y qué incluye</p><p data-at="5"><b>Revisar</b> que el precio y el plazo coincidan con los datos</p></div></div>
+<div class="jl-txt">
+<p class="num">Habilidad 1</p>
+<h3>Prompt</h3>
+<p class="bom">Dar instrucciones claras para que la IA no tenga que adivinar.</p>
+<p>Un prompt es la instrucción que escribes para la IA. Una buena instrucción te da buenos resultados en el chat. Después puedes usar ese mismo texto como instrucción para un agente.</p>
+<p class="analogia"><b>Como en el día a día:</b> encargar un pastel y decir de qué sabor, de qué tamaño y a qué hora lo vas a recoger.</p>
+<ul class="chips"><li>resultado</li><li>contexto</li><li>cómo revisar</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>La carpeta del pintor</span><button data-btn="" type="button">Pausar</button></div>
+<div class="arvore"><p data-at="1">📂 orcamentos</p><p class="f1n" data-at="2">📄 AGENTS.md <i>las reglas</i></p><p class="f1n" data-at="3">📂 dados <i>los precios</i></p><p class="f1n" data-at="4">📂 entrada <i>la solicitud de la clienta</i></p><p class="f1n" data-at="5">📂 saida <i>el presupuesto listo</i></p></div></div>
+<div class="jl-txt">
+<p class="num">Habilidad 2</p>
+<h3>Carpeta y archivos</h3>
+<p class="bom">Dejas por escrito cómo trabajas y la IA lo lee.</p>
+<p>Un agente se organiza con un archivo de instrucciones y guías paso a paso para tareas repetitivas, llamadas skills. Si quieres, puedes agregar ayudantes especializados, llamados subagentes.</p>
+<p class="analogia"><b>Como en el día a día:</b> el cuaderno que lee un empleado nuevo en su primer día.</p>
+<ul class="chips"><li>instrucciones</li><li>skills</li><li>entrada y salida</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="900"><div class="ctl"><span>Comandos en la terminal</span><button data-btn="" type="button">Pausar</button></div>
+<div class="term"><p data-at="1"><code>cd orcamentos</code> entrar en la carpeta</p><p data-at="2"><code>ls</code> ver qué hay</p><p data-at="3"><code>cat dados/precos.md</code> leer los precios</p><p data-at="4"><code>git add -A</code> marcar los cambios para guardarlos</p></div></div>
+<div class="jl-txt">
+<p class="num">Habilidad 3</p>
+<h3>Terminal</h3>
+<p class="bom">Le dices a la computadora qué hacer por escrito.</p>
+<p>La terminal puede intimidar porque solo ves texto. Para el día a día bastan unos pocos comandos. Si se lo pides, la IA te explica cada uno antes de ejecutarlo.</p>
+<p class="analogia"><b>Como en el día a día:</b> hablar directamente con el taller en vez de señalar las fotos del catálogo.</p>
+<ul class="chips"><li>entrar y ver</li><li>crear y copiar</li><li>guardar una versión</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Prompt</th><th>Carpeta y archivos</th><th>Terminal</th></tr></thead>
+<tbody>
+<tr><th>Qué ganas</th><td>mejores respuestas</td><td>la IA recuerda cómo trabajas</td><td>ves lo que hace la IA</td></tr>
+<tr><th>Dónde practicas</th><td>en cualquier chat</td><td>en tu computadora</td><td>en la ventana de la terminal</td></tr>
+<tr><th>En el kit</th><td>plantilla para escribir instrucciones</td><td>9 modelos de carpeta</td><td>8 ejercicios prácticos</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Tres preguntas antes de elegir</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Cómo organizo mis carpetas?</h3>
+<p class="sub">Sigue el modelo de la herramienta que ya usas. Todas parten de la misma idea: un archivo de instrucciones y carpetas para lo demás. Lo que cambia son los nombres y la ubicación.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Las herramientas de Google</h3>
+<pre class="arv">Antigravity
+  AGENTS.md (o GEMINI.md)
+  .agents/rules/  skills/  agents/
+
+Gemini CLI
+  GEMINI.md
+  .gemini/commands/  agents/
+
+ADK (para programar agentes)
+  agent.py
+  skills/
+
+OKF (para guardar conocimiento)
+  index.md
+  un archivo .md por tema</pre>
+<p class="mut">OKF se publica en la cuenta de Google Cloud en GitHub, pero no es un producto oficial de Google. Gemini CLI dejó de admitir cuentas gratuitas y Pro/Ultra el 18 de junio de 2026.</p>
+</div>
+<div class="bloco">
+<h3>Las herramientas de otras empresas</h3>
+<pre class="arv">Claude Code (Anthropic)
+  CLAUDE.md
+  .claude/skills/  agents/
+
+Codex (OpenAI)
+  AGENTS.md
+  .agents/skills/
+
+Cursor
+  AGENTS.md
+  .cursor/rules/
+
+GitHub Copilot
+  .github/copilot-instructions.md
+
+En común
+  AGENTS.md</pre>
+<p class="mut">Si tienes dudas, empieza con <strong>AGENTS.md</strong>. Es un estándar abierto que varias herramientas pueden leer. La documentación se consultó el 18 de diciembre de 2026. Estos detalles pueden cambiar. Mira los <a href="https://github.com/inematds/2027-10x/tree/main/kit/2-pastas/exemplos" target="_blank" rel="noopener">ejemplos listos para usar</a> y las <a href="https://github.com/inematds/2027-10x/blob/main/kit/2-pastas/FONTES.md" target="_blank" rel="noopener">fuentes</a>. ¿Solo usas el chat? Puedes elegir más adelante. Deja ADK y OKF para después.</p>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el enchufe cambia de un país a otro, pero la electricidad es la misma. La electricidad son tus textos.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Y cuando cambie la herramienta?</h3>
+<p class="sub">Va a cambiar. En 2026, Google trasladó a parte de los usuarios de Gemini CLI a Antigravity. Los flujos de trabajo antiguos de Antigravity dieron paso a las habilidades.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que te llevas</h3>
+<ul class="lista sim">
+<li><div><strong>Tus reglas y recetas</strong><span>Están en texto plano. Solo cambia el nombre o la carpeta.</span></div></li>
+<li><div><strong>Tus datos</strong><span>Siguen en tu computadora.</span></div></li>
+<li><div><strong>La terminal</strong><span>Los comandos básicos siguen funcionando año tras año.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que debes revisar</h3>
+<ul class="lista">
+<li><div><strong>Nombres de archivos y carpetas</strong><span>Cada herramienta tiene los suyos.</span></div></li>
+<li><div><strong>Permisos</strong><span>Cada herramienta define qué puede hacer el agente sin preguntar.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> si sabes manejar, te adaptas a otro auto en minutos. Solo tienes que encontrar cómo se encienden las luces.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿La terminal no es peligrosa?</h3>
+<p class="sub">Un comando equivocado puede borrar archivos. Practica en una carpeta de prueba y pega solo los comandos que entiendas.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Reglas para empezar</h3>
+<ul class="lista sim">
+<li><div><strong>Practica en una carpeta aparte</strong><span>El ejercicio del kit solo modifica archivos dentro de esa carpeta.</span></div></li>
+<li><div><strong>Pide una explicación primero</strong><span>"¿Qué hace este comando y qué puede borrar?"</span></div></li>
+<li><div><strong>Guarda versiones</strong><span>Git te permite volver a una versión anterior de lo que guardaste.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Detente y pregunta si aparece algo de esto</h3>
+<ul class="lista">
+<li><div><strong><code>rm</code></strong><span>Borra archivos sin enviarlos a la papelera.</span></div></li>
+<li><div><strong><code>sudo</code></strong><span>Ejecuta comandos con permisos de administrador.</span></div></li>
+<li><div><strong>Solicitud de contraseña o clave</strong><span>Nunca pegues contraseñas ni claves en el chat.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> un cuchillo de cocina. Aprendes a sujetarlo y sigues cocinando.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de empezar</p>
+<h2>Qué necesitas y qué no promete el kit</h2>
+<p class="sub">Puedes usar la ficha de instrucciones hasta en el celular. Para trabajar con las carpetas y la terminal, necesitas una computadora.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Un chat de IA</strong><span>cualquiera sirve para practicar cómo escribir una instrucción.</span></div></li>
+<li><div><strong>Una computadora con Bash y Git</strong><span>Bash se usa en la terminal de Linux y Mac. En Windows, usa Git Bash o WSL. El kit se probó solo en Linux, el 18 de diciembre de 2026.</span></div></li>
+<li><div><strong>Para el agente: una herramienta que pueda leer carpetas</strong><span>por ejemplo, Claude Code, Codex o Antigravity. Varias son de pago. Crear las carpetas y practicar con la terminal es gratis.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Enseñarte a programar</strong><span>te enseña lo básico para dar instrucciones y revisar los resultados.</span></div></li>
+<li><div><strong>Empleo o ingresos</strong><span>aprendes habilidades. El resultado depende de lo que construyas.</span></div></li>
+<li><div><strong>Que los modelos funcionen para siempre</strong><span>las herramientas cambian. Se revisaron los archivos de ejemplo sin abrir cada herramienta.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para empezar, pega esta instrucción en tu IA</h2>
+<ol class="tres">
+<li><p>Pega la instrucción en un chat o en un agente de IA.</p></li>
+<li><p>Responde las preguntas sobre tu trabajo.</p></li>
+<li><p>Crea tu primera carpeta y revisa lo que se escribió.</p></li>
+<li><p>Para practicar con la terminal, sigue la guía <a href="https://github.com/inematds/2027-10x#readme" target="_blank" rel="noopener">«¿Nunca has abierto una terminal? Empieza aquí»</a>. Ahí aprenderás a abrir la ventana, descargar el kit y completar la primera misión.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>Este texto es para la IA. Solo tienes que copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Quiero aprender tres cosas en este orden: dar instrucciones claras, organizar mi trabajo en carpetas y archivos, y usar la terminal. Usa el material público de https://github.com/inematds/2027-10x si puedes abrir enlaces. Si no puedes, avísame. Primero, hazme hasta 5 preguntas sobre mi trabajo, una a la vez. Después, sigue estos pasos. (1) Ayúdame a escribir una instrucción para una tarea que hago seguido. Incluye RESULTADO, CONTEXTO, MATERIAL, FORMATO y CÓMO VERIFICARLO. (2) Propón la estructura de carpetas más sencilla para esa tarea, con un archivo de instrucciones y espacio para los datos, la entrada y la salida. Sigue la estructura de la herramienta que uso. Si no uso ninguna, usa AGENTS.md como archivo de instrucciones. (3) Enséñame como máximo 5 comandos de terminal para crear esa carpeta. Explícame cada comando antes de usarlo. No borres nada, no instales nada y no inventes datos sobre mí sin mi permiso.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres entender cómo funciona sin instalar nada?</h3><p class="mut">Empieza con la plantilla de instrucciones en tu chat.</p></div>
+<div class="bloco"><h3>¿Dónde descargo el kit?</h3><p class="mut">No hay instalador. El repositorio está en <a href="https://github.com/inematds/2027-10x" target="_blank" rel="noopener">github.com/inematds/2027-10x</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/2027-10x/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armar el kit desde cero, consulta la <a href="https://github.com/inematds/2027-10x/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Verificado en el kit y en las fuentes</h2>
+<div class="numeros">
+<div class="numero"><b>46 de 46</b><span>pruebas del kit superadas el 18 de diciembre de 2026 en Linux. Se crean los 9 modelos y la práctica de terminal verifica lo que hiciste.</span></div>
+<div class="numero"><b>9</b><span>modelos de carpetas con el mismo ejemplo. Cada uno incluye un enlace a su fuente.</span></div>
+<div class="numero"><b>8</b><span>misiones de terminal. El verificador revisa 6. En las otras 2 solo tienes que observar.</span></div>
+<div class="numero"><b>5</b><span>líneas en la ficha de la instrucción: resultado, contexto, material, formato y cómo verificarlo.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fuentes: documentación de Google, Anthropic, OpenAI, GitHub, Cursor y agents.md (lista en el kit) y una entrevista de Jack Clark con Sky News en diciembre de 2026.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>Para empezar, no. Escribes instrucciones y textos, y aprendes unos pocos comandos de terminal.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>El kit es gratis. La herramienta de agente que elijas puede tener un costo.</p></details>
+<details><summary>¿Puedo ir directo a la terminal?</summary><p>Sí, pero el agente sigue necesitando una buena instrucción y una carpeta organizada.</p></details>
+<details><summary>¿No basta con el chat?</summary><p>Para muchas cosas, sí. Si empiezas a repetir el mismo contexto, es hora de usar una carpeta.</p></details>
+<details><summary>¿Qué plantilla de carpeta elijo primero?</summary><p>La de la herramienta que ya usas. Si aún no usas ninguna, empieza con un archivo AGENTS.md en una carpeta.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué tarea tienes que volver a explicarle a la IA cada semana?</h2>
+<p>El kit Prompt, Carpeta, Terminal es gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/2027-10x/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (guía paso a paso)</a> <a href="https://github.com/inematds/2027-10x" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Instrucción, carpeta, terminal · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/2027-10x" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='2027-10x-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
