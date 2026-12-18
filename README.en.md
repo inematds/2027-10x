@@ -6,6 +6,8 @@
 
 ## What it is
 
+> **Learn folder structure, files and the terminal: that is worth more than learning any single tool.**
+
 A free kit for anyone who uses AI chat and wants to build their own solutions. It teaches three skills in order: writing clear prompts, organizing your work into folders and files where agents can work, and using the terminal. It includes the same example in nine folder templates (Google, Anthropic, OpenAI, and others), plus a terminal exercise. You only need a chat to fill out the prompt worksheet. The rest requires a computer with Bash and Git.
 
 ## 📖 Guide

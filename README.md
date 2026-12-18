@@ -6,6 +6,8 @@
 
 ## O que é
 
+> **Aprenda a estrutura de pastas, arquivos e o terminal: isso vale mais do que aprender qualquer ferramenta.**
+
 Um kit grátis para quem usa o chat de IA e quer construir as próprias soluções. Treina três coisas, em ordem: pedir bem,
 organizar o trabalho em pastas e arquivos (onde os agentes trabalham) e usar o terminal. Traz o mesmo exemplo montado em
 9 modelos de pasta (Google, Anthropic, OpenAI e outros) e um treino de terminal. Para a ficha de pedido basta um chat; o

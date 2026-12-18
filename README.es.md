@@ -6,6 +6,8 @@
 
 ## Qué es
 
+> **Aprende la estructura de carpetas, archivos y la terminal: eso vale más que aprender cualquier herramienta.**
+
 Un kit gratuito para quienes usan el chat de IA y quieren construir sus propias soluciones. Practicas tres cosas, en este orden: formular bien tus pedidos,
 organizar el trabajo en carpetas y archivos (donde trabajan los agentes) y usar la terminal. Incluye el mismo ejemplo organizado según
 9 modelos de carpetas (Google, Anthropic, OpenAI y otros) y una práctica de terminal. Para llenar la ficha de pedido basta con un chat. Para
