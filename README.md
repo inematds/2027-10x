@@ -84,6 +84,18 @@ bash kit/3-terminal/treinar.sh conferir ~/treino
 Os exemplos são conferidos como arquivos. Nenhuma das ferramentas foi aberta para testá-los. O exemplo ADK só roda com o
 pacote `google-adk` e uma chave própria; o teste confere apenas que o Python é válido.
 
+## Modelo INEMA de pasta (comum a todos os modelos)
+
+Todos os 9 modelos repetem a mesma ideia: **regras** (um arquivo que o agente lê sempre), **dados** (o que é seu), **entrada** (o que chegou), **saída** (o que o agente entrega) e, se quiser, **receitas** (skills). Só muda o nome do arquivo de regras (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`...). Copie e troque o nome:
+
+```
+minha-pasta/
+  AGENTS.md        regras que o agente lê sempre (ou CLAUDE.md / GEMINI.md)
+  dados/           os seus preços, textos e regras
+  entrada/         o que chegou
+  saida/           o que o agente entrega
+```
+
 ## O processo, do início ao fim
 
 | # | Passo | Comando | Quem |
