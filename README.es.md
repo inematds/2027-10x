@@ -56,6 +56,25 @@ misiones. Al final de las misiones encontrarás el comando para comprobar lo que
 
 ¿Te quedaste atascado? Copia lo que apareció en la pantalla y pregúntale a tu IA «¿Qué significa esto y qué hago?». No pegues contraseñas ni claves.
 
+## Qué incluye el kit
+
+Este kit te ayuda a construir tus propias soluciones con IA. Practicas cómo dar instrucciones claras en el chat, organizar tu trabajo en carpetas y usar la terminal. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Ficha de cinco líneas (en portugués)](kit/1-prompt/ficha-de-pedido.md)**: organiza tu instrucción en cinco líneas para que la pegues en el chat y te muestra cómo queda antes y después.
+- **[Creador de carpetas](kit/2-pastas/criar.sh)**: crea una carpeta de ejemplo con el modelo que elijas entre los nueve y respeta las carpetas que ya existen.
+- **[Nueve modelos listos para explorar](kit/2-pastas/exemplos)**: muestra cómo se organiza el trabajo de un pintor que prepara presupuestos en nueve modelos, entre ellos los de Google, Anthropic y OpenAI.
+- **[Práctica con la terminal](kit/3-terminal/treinar.sh)**: crea una carpeta de práctica con ocho misiones y revisa seis de ellas para decirte qué completaste y qué falta.
+
+**Qué más incluye**
+
+- **[Receta para preparar presupuestos (en portugués)](kit/2-pastas/exemplos/codex/.agents/skills/orcamento/SKILL.md)**: le enseña al agente a leer la solicitud, usar tus precios, escribir el presupuesto y revisar la suma.
+- **[Agente revisor (en portugués)](kit/2-pastas/exemplos/claude/.claude/agents/revisor.md)**: compara el presupuesto listo con la solicitud y los precios, y señala qué falta. Viene en tres de los nueve modelos.
+- **[Fuentes de los modelos (en portugués)](kit/2-pastas/FONTES.md)**: muestra quién mantiene cada modelo, cuál es su archivo principal, el enlace a la fuente y los cambios de 2026.
+- **[Playbook, el paso a paso (en portugués)](PLAYBOOK.md)**: te lleva desde una carpeta vacía hasta la primera tarea que completa un agente y te dice qué revisar en cada paso.
+- **[Pruebas del kit](tests/testar.sh)**: comprueba que los nueve modelos y la carpeta de práctica se creen correctamente en tu computadora. Requiere Python 3.
+
 ---
 
 ## Instalación técnica

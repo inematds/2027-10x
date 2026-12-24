@@ -52,6 +52,25 @@ The terminal prints `Pasta de treino pronta: treino` and shows two lines to copy
 
 Stuck? Copy what appeared in the terminal and ask your AI, “What does this mean, and what should I do?” Keep passwords and keys out of anything you paste.
 
+## What’s in the kit
+
+This kit helps you build your own solutions with AI by practicing how to write prompts in chat, organize your work in folders, and use the terminal. Here’s what you get:
+
+**The main pieces**
+
+- **[Five-line prompt template (in Portuguese)](kit/1-prompt/ficha-de-pedido.md)**: organizes your request into a five-line prompt you can paste into chat and shows the same request before and after.
+- **[Folder creator](kit/2-pastas/criar.sh)**: creates a sample folder using your choice of nine templates and leaves existing folders untouched.
+- **[Nine templates to explore](kit/2-pastas/exemplos)**: shows how a house painter’s estimate workflow is set up in nine templates, including examples from Google, Anthropic, and OpenAI.
+- **[Terminal practice](kit/3-terminal/treinar.sh)**: creates a practice folder with eight tasks and checks six of them, showing you what you’ve finished and what’s left to do.
+
+**What else is included**
+
+- **[Recipe for an estimate (in Portuguese)](kit/2-pastas/exemplos/codex/.agents/skills/orcamento/SKILL.md)**: teaches the agent to read the customer’s request, use your prices, write the estimate, and check the total.
+- **[Review agent (in Portuguese)](kit/2-pastas/exemplos/claude/.claude/agents/revisor.md)**: compares the finished estimate with the customer’s request and your prices, then points out anything missing. It comes with three of the nine templates.
+- **[Template sources (in Portuguese)](kit/2-pastas/FONTES.md)**: shows who maintains each template, its main file, a link to the source, and what changed in 2026.
+- **[Step-by-step playbook (in Portuguese)](PLAYBOOK.md)**: takes you from an empty folder to your first task completed by an agent, with guidance on what to check at each step.
+- **[Kit tests](tests/testar.sh)**: check that all nine templates and the terminal practice folder are created correctly on your computer. The tests require Python 3.
+
 ---
 
 ## Technical setup

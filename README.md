@@ -57,6 +57,25 @@ missões. O fim das missões traz a linha que confere o que você fez.
 
 Travou? Copie o que apareceu na tela e pergunte à sua IA: "o que isto quer dizer e o que eu faço?". Não cole senha nem chave.
 
+## O que vem no kit
+
+Este kit serve para você construir as suas próprias soluções com IA: treina o pedido no chat, o trabalho organizado em pastas e o uso do terminal. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Ficha de pedido](kit/1-prompt/ficha-de-pedido.md)**: organiza o seu pedido em cinco linhas para colar no chat e mostra o mesmo pedido antes e depois.
+- **[Criador de pastas](kit/2-pastas/criar.sh)**: cria uma pasta de exemplo no modelo que você escolher, entre nove, e não sobrescreve pasta que já existe.
+- **[Nove modelos prontos para olhar](kit/2-pastas/exemplos)**: mostra o trabalho de um pintor que faz orçamentos, montado em nove modelos, como os de Google, Anthropic e OpenAI.
+- **[Treino de terminal](kit/3-terminal/treinar.sh)**: cria uma pasta de treino com oito missões e confere seis delas, dizendo o que está feito e o que falta.
+
+**O que vem junto**
+
+- **[Receita de orçamento](kit/2-pastas/exemplos/codex/.agents/skills/orcamento/SKILL.md)**: ensina o agente a ler o pedido, usar os seus preços, escrever o orçamento e conferir a soma.
+- **[Agente revisor](kit/2-pastas/exemplos/claude/.claude/agents/revisor.md)**: compara o orçamento pronto com o pedido e os preços e aponta o que falta; vem em três dos nove modelos.
+- **[Fontes dos modelos](kit/2-pastas/FONTES.md)**: mostra quem mantém cada modelo, o arquivo principal, o link da fonte e mudanças de 2026.
+- **[Playbook, o passo a passo](PLAYBOOK.md)**: leva você da pasta vazia ao primeiro pedido feito por um agente, com o que conferir em cada passo.
+- **[Testes do kit](tests/testar.sh)**: confere se os nove modelos e o treino são criados direito no seu computador; precisa de Python 3.
+
 ---
 
 ## Instalação técnica
