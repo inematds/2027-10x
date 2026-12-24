@@ -57,6 +57,14 @@ missões. O fim das missões traz a linha que confere o que você fez.
 
 Travou? Copie o que apareceu na tela e pergunte à sua IA: "o que isto quer dizer e o que eu faço?". Não cole senha nem chave.
 
+## Quanto custa
+
+O guia e o kit são grátis. Para treinar o pedido, basta um chat de IA qualquer. Para o agente, você precisa de uma ferramenta que leia pastas, e várias são pagas: confira o preço no site oficial. O kit não cobra por uso; só o exemplo ADK pede chave própria, que pode cobrar.
+
+- **🧠 IA:** Responde ao seu pedido no chat e, na pasta, lê os seus arquivos e faz a tarefa. Isso gasta o limite do plano que você usa.
+- **⚙️ Programa, sem IA:** Criar as pastas, treinar o terminal, conferir as missões e guardar versões com Git. Roda no seu computador e não gasta IA.
+- **🔌 Serviço externo:** Só no exemplo ADK, que é opcional: pede o pacote google-adk e uma chave sua. Pode cobrar por uso; confira o preço no site oficial.
+
 ## O que vem no kit
 
 Este kit serve para você construir as suas próprias soluções com IA: treina o pedido no chat, o trabalho organizado em pastas e o uso do terminal. Para isso, você recebe:

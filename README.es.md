@@ -56,6 +56,14 @@ misiones. Al final de las misiones encontrarás el comando para comprobar lo que
 
 ¿Te quedaste atascado? Copia lo que apareció en la pantalla y pregúntale a tu IA «¿Qué significa esto y qué hago?». No pegues contraseñas ni claves.
 
+## Cuánto cuesta
+
+La guía y el kit son gratis. Para practicar cómo escribir una instrucción, basta con un chat de IA cualquiera. Para el agente, necesitas una herramienta que pueda leer carpetas, y varias son de pago: revisa el precio en el sitio oficial. El kit no cobra por uso; solo el ejemplo ADK pide una clave propia, que puede cobrar.
+
+- **🧠 IA:** Responde a tu instrucción en el chat y, en la carpeta, lee tus archivos y hace la tarea. Eso gasta el límite del plan que usas.
+- **⚙️ Programa, sin IA:** Crear las carpetas, practicar con la terminal, revisar las misiones y guardar versiones con Git. Corre en tu computadora y no gasta IA.
+- **🔌 Servicio externo:** Solo en el ejemplo ADK, que es opcional: pide el paquete google-adk y una clave tuya. Puede cobrar por uso; revisa el precio en el sitio oficial.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a construir tus propias soluciones con IA. Practicas cómo dar instrucciones claras en el chat, organizar tu trabajo en carpetas y usar la terminal. Para eso, recibes lo siguiente:

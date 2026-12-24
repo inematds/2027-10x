@@ -52,6 +52,14 @@ The terminal prints `Pasta de treino pronta: treino` and shows two lines to copy
 
 Stuck? Copy what appeared in the terminal and ask your AI, “What does this mean, and what should I do?” Keep passwords and keys out of anything you paste.
 
+## How much it costs
+
+The guide and the kit are free. To practice writing the prompt, any AI chat tool will do. For the agent, you need a tool that can read folders, and many of them charge a fee: check the price on the official website. The kit doesn’t charge for usage; only the ADK example requires your own key, which may cost money.
+
+- **🧠 AI:** It replies to your prompt in chat and, in the folder, reads your files and does the task. This counts against the usage limit of the plan you’re on.
+- **⚙️ Software, no AI:** Creating the folders, practicing in the terminal, checking the missions and saving versions with Git. It runs on your computer and uses no AI.
+- **🔌 External service:** Only in the ADK example, which is optional: it requires the google-adk package and a key of your own. You may be charged for usage; check the price on the official website.
+
 ## What’s in the kit
 
 This kit helps you build your own solutions with AI by practicing how to write prompts in chat, organize your work in folders, and use the terminal. Here’s what you get:
